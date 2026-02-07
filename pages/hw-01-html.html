@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 1 – HTML | Homework Viewer</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html">← Back to Homework</a>
+      <span class="site-badge">Problem 1</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>HW 1, Problem 1</h1>
+    <span class="weight-badge">Weight: 9%</span>
+
+    <div class="content-section">
+      <h2>Overview</h2>
+      <p>There are 8 problems in this assignment. In total, this assignment is 20% of your final grade. You may use AI to generate code; however, keep in mind that you will be tested on material from Problems 1-6 (handwritten). Only Problem 1 is described in this document.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>HW 1</th>
+            <th>Weight</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Problem 1</td><td>9%</td><td>HTML – <em>Default</em> page has links to all the other problems. <em>About</em> page has information about yourself. <em>Page2</em> is in a subfolder and has links back to the <em>Default</em> page and the <em>About</em> page.</td></tr>
+          <tr><td>Problem 2</td><td>9%</td><td>CSS Example – Provide 5 examples using 5 different CSS selectors.</td></tr>
+          <tr><td>Problem 3</td><td>17%</td><td>JS Example – Book Order</td></tr>
+          <tr><td>Problem 4</td><td>13%</td><td>jQuery Example – Book Order</td></tr>
+          <tr><td>Problem 5</td><td>2%</td><td>XML Example</td></tr>
+          <tr><td>Problem 6</td><td>13%</td><td>JSON Example</td></tr>
+          <tr><td>Problem 7</td><td>13%</td><td>Responsive Design - float</td></tr>
+          <tr><td>Problem 8</td><td>13%</td><td>Responsive Design – Grid &amp; Flexbox</td></tr>
+          <tr><td>Problem 9</td><td>13%</td><td>Bootstrap – Add Bootstrap to Problem 4</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-section">
+      <h2>Problem 1 – HTML</h2>
+
+      <p>Create a VS Code workspace with the name: <code>hw1_lastName</code>.</p>
+      <p>Write these web pages:</p>
+
+      <div class="content-with-image">
+        <div>
+          <h3><em>default.html</em></h3>
+          <ul>
+            <li>Has a title that appears in the browser tab. For example, in the image on the right, the title is, "PHP: Hypertext Preprocessor".</li>
+            <li>Has a header with your name.</li>
+            <li>Below the header there is a row with 8 links: Problem 1, Problem 2, …, Problem 8. The "Problem 1" link links to a page named: <em>about.html</em> (described next). The other links link to the subsequent problems in this HW and will be describe as you go along. Be sure to come back to this and supply the links as you work on subsequent problems.</li>
+          </ul>
+        </div>
+        <div class="doc-image-wrap">
+          <img src="../images/hw_01_1_html/image1.png" alt="Example default.html layout showing title in browser tab and navigation links" class="doc-image">
+        </div>
+      </div>
+
+      <h3><em>about.html</em></h3>
+      <ul>
+        <li>In the top left of this page, provide a link, "Home" that returns to <em>default.html</em>.</li>
+        <li>Beside the "Home" link, provide a link, "Page 2" that links to a page, <em>page2.html</em> (described below) located in a subfolder named: <em>info</em>.</li>
+        <li>This page provides information about yourself (anything at all, for example, any/all/ or none of these: interests, hobbies, computing interests, career hopes, <em>etc</em>.)</li>
+        <li>You must use all of these tags: title, p, table (with headers, td, and using rowspan or colspan), a, ul, ol. You can use other tags.</li>
+      </ul>
+
+      <h3><em>page2.html</em></h3>
+      <p>This page is located in a subfolder named, <em>info</em>. In other words, the file structure is:</p>
+      <pre><code>hw1_lastname/     // folder
+  default.html
+  about.html
+  info/           // folder
+    page2.html</code></pre>
+      <ul>
+        <li>In the top left of this page, provide a link, "Home" that returns to <em>default.html</em>.</li>
+        <li>Beside the "Home" link, provide a link, "Back" that links back to <em>about.html</em>.</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

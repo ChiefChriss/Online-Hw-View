@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 7 – Responsive Design | Homework Viewer</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html">← Back to Homework</a>
+      <span class="site-badge">Problem 7</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>HW 1 – Problem 7: Responsive Design</h1>
+    <span class="weight-badge">Weight: 13%</span>
+
+    <div class="content-section">
+      <h2>Problem 7 – Responsive Design</h2>
+
+      <p>You have been provided a page that renders as shown below.</p>
+
+      <div class="doc-image-wrap">
+        <img src="../images/hw_01_7_responsive/image1.png" alt="Original provided page layout" class="doc-image">
+        <p class="doc-image-caption">Original / provided layout</p>
+      </div>
+
+      <p>You will modify the CSS so that it looks like this on a screen with width greater than 800px:</p>
+
+      <div class="doc-image-wrap">
+        <img src="../images/hw_01_7_responsive/image2.png" alt="Layout for screen width greater than 800px" class="doc-image">
+        <p class="doc-image-caption">Width &gt; 800px</p>
+      </div>
+
+      <p>And renders like this when the screen is less than 800px:</p>
+
+      <div class="doc-image-wrap">
+        <img src="../images/hw_01_7_responsive/image3.png" alt="Layout for screen width less than 800px" class="doc-image">
+        <p class="doc-image-caption">Width &lt; 800px</p>
+      </div>
+
+      <p>Create a page, <code>responsive.html</code>.</p>
+
+      <p>Copy the code in the Appendix in to <em>responsive.html</em>.</p>
+
+      <p>Add to style rules to the (internal) CSS selectors that are provided. These are the properties I used:</p>
+
+      <p><em>float, margin, margin-right, pad, text-align, width</em></p>
+
+      <p><strong>Note: You should not need to add any selectors, nor any more HTML.</strong></p>
+    </div>
+
+    <div class="content-section">
+      <h2>Appendix – Code</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;style&gt;
+/*---
+  Should not have to modify these 4 style definitions
+---*/
+    * { box-sizing: border-box; }
+    body { font-family:Verdana; }
+    h1 { margin: 20px; }
+    div { padding:0px; margin: 0px; border-style: solid; }
+
+/*---
+  Add rules to any of the selectors below to achieve the displays (viewport size dependent)
+  specified on the homework document
+---*/
+    .divA {
+        background-color:#c1d1ef;
+    }
+    .divB {
+        background-color:#c1d1ef;
+    }
+    .divC {
+        background-color:#99bb98;
+    }
+    .divD {
+        background-color:#e3ae4a;
+    }
+    .divE {
+        background-color:#b48c8c;
+    }
+    .divF {
+        background-color:#b48c8c;
+    }
+
+    @media only screen and (max-width:800px) {
+        .divA {
+        }
+        .divE {
+
+        }
+    }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="divA"&gt;
+        &lt;h1&gt;A&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;div class="divB"&gt;
+        &lt;h1&gt;B&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;div class="divC"&gt;
+        &lt;h1&gt;C&lt;/h1&gt;
+      &lt;/div&gt;
+      &lt;div class="divD"&gt;
+        &lt;div class="divE"&gt;
+            &lt;h1&gt;E&lt;/h1&gt;
+        &lt;/div&gt;
+        &lt;div class="divF"&gt;
+            &lt;h1&gt;F&lt;/h1&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </main>
+</body>
+</html>

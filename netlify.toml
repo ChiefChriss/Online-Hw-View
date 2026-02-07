@@ -1,0 +1,12 @@
+# Netlify configuration for Homework Viewer
+# Deploy: Connect this repo to Netlify or drag & drop the folder
+
+[build]
+  publish = "."
+  command = ""
+
+# Optional: redirect index if using a different structure
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200

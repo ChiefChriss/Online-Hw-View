@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 3 – JavaScript | Homework Viewer</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html">← Back to Homework</a>
+      <span class="site-badge">Problem 3</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>HW 1, Problem 3 – JavaScript</h1>
+    <span class="weight-badge">Weight: 17%</span>
+
+    <div class="content-section">
+      <h2>Problem 3 – Java Script</h2>
+
+      <p>Write a web page named: <code>javascript.html</code>.</p>
+
+      <p>Modify the "Problem 3" link on <em>default.html</em> to link to this page (<code>javascript.html</code>).</p>
+
+      <div class="content-with-image">
+        <div>
+          <p>The page should appear similar to what is shown on the right.</p>
+
+          <p>Ignore the bread crumbs: "HW 1 &gt; JavaScript Example". You do <strong>not</strong> need this on your page.</p>
+
+          <p>The easiest approach is to use a table to organize the input portion of the page. 2 columns are all that is needed. You are allowed to use a more advanced approach.</p>
+
+          <p>All code must be written in JavaScript (not jQuery).</p>
+        </div>
+        <div class="doc-image-wrap">
+          <img src="../images/hw_01_3_js/image1.jpeg" alt="JavaScript Book Order page layout" class="doc-image">
+          <p class="doc-image-caption">Page layout to replicate</p>
+        </div>
+      </div>
+
+      <h3>Multi-Select Box – Books &amp; Prices</h3>
+      <p>The multi-select box must display these exact 5 books with the corresponding prices:</p>
+      <ul>
+        <li>Walden Pond ($20)</li>
+        <li>Zen and the Art…($15)</li>
+        <li>The Razor's Edge ($8)</li>
+        <li>The Poisonwood Bible ($15)</li>
+        <li>Wuthering Heights ($10)</li>
+      </ul>
+      <p>The user can select multiple books from the drop down.</p>
+
+      <p>The user can optionally supply a book with a title and price in the textboxes.</p>
+
+      <p>A rush order is $10 and gift wrapping is $5.</p>
+
+      <p>A general customer receives no discount and is the default. A government customer receives a 10% discount on the entire purchase.</p>
+
+      <h3>Shipping – States &amp; Prices</h3>
+      <p>The dropdown lists these exact three states and the corresponding price to ship to that state:</p>
+      <ul>
+        <li>NY ($5)</li>
+        <li>CA ($7)</li>
+        <li>SC ($3)</li>
+      </ul>
+
+      <p>All prices must be stored in the <em>value</em> attribute of the HTML tags. No prices should be hard-coded.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Purchase Button &amp; Output</h2>
+
+      <p>When the purchase button is pressed the complete order is neatly displayed along with the total price. For example:</p>
+
+      <div class="examples-grid">
+        <div class="example-box">
+          <div class="example-label">Example 1</div>
+<pre>Order
+----------------------
+$15.00 – Zen and the Art…
+$15.00 – The Poisonwood Bible
+General Customer
+$10.00 – Rush order
+$3.00 – Ship to SC
+----------------------
+Total: $43.00</pre>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Example 2</div>
+<pre>Order
+----------------------
+$15.00 – Zen and the Art…
+$15.00 – The Poisonwood Bible
+$25.00 – On the Road (user specified)
+Government Customer
+$10.00 – Rush order
+$5.00 – Gift wrap
+$3.00 – Ship to SC
+----------------------
+Sub Total: $73.00
+Discount (10%): $7.30
+Total: $65.70</pre>
+        </div>
+      </div>
+
+      <p>Each time the user presses the purchase button, a fresh calculation is done based on whatever is supplied, selected, <em>etc.</em> In other words, if the user supplies the data in Example 1 and presses Purchase, then the result is as shown above. Then, if they change from "General Customer" to "Government Customer", add "Gift wrap", and add a custom book, then the correct total should be displayed. <strong>Your code will do this correctly as long as you do not use any global variables.</strong></p>
+    </div>
+  </main>
+</body>
+</html>
