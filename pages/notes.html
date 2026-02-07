@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Notes &amp; Code Examples | Homework Viewer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Notes page specific styles */
+    .topic-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .topic-nav a {
+      display: inline-block;
+      background: var(--accent-muted);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .topic-nav a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .topic-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 2.5rem 0 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent);
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      scroll-margin-top: 5rem;
+    }
+    .topic-heading:first-of-type {
+      margin-top: 0;
+    }
+    .topic-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Collapsible example sections */
+    details.example-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    details.example-detail[open] {
+      box-shadow: var(--shadow-md);
+    }
+    details.example-detail summary {
+      cursor: pointer;
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      user-select: none;
+      transition: background 0.15s;
+      list-style: none;
+    }
+    details.example-detail summary::-webkit-details-marker {
+      display: none;
+    }
+    details.example-detail summary::before {
+      content: '▶';
+      font-size: 0.7rem;
+      color: var(--accent);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    details.example-detail[open] summary::before {
+      transform: rotate(90deg);
+    }
+    details.example-detail summary:hover {
+      background: var(--accent-muted);
+    }
+    details.example-detail summary .example-badge {
+      display: inline-block;
+      background: var(--accent-muted);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .example-content {
+      padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .example-content p {
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .example-content p:first-child {
+      margin-top: 1rem;
+    }
+    .example-content h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .example-content pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+    .example-content code {
+      background: var(--code-bg);
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.2em 0.45em;
+      color: var(--accent-hover);
+    }
+    .example-content pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+    .code-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+    .code-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 700px) {
+      .code-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    .key-concept {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.85rem;
+      color: #92400e;
+    }
+    .key-concept strong {
+      color: #78350f;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html">← Back to Homework</a>
+      <span class="site-badge">Notes</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Class Notes &amp; Code Examples</h1>
+    <p class="subtitle">All in-class code examples and notes organized by topic.</p>
+
+    <div class="topic-nav">
+      <a href="#js">JavaScript</a>
+      <a href="#jquery">jQuery</a>
+      <a href="#json">JSON</a>
+      <a href="#grid-flex">Grid &amp; Flexbox</a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  JAVASCRIPT                                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2 class="topic-heading" id="js">JavaScript</h2>
+    <p class="topic-desc">Form handling, DOM manipulation, events, validation, and working with form controls in vanilla JavaScript.</p>
+
+    <!-- JS: Getting Started (js_1 through js_5) -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Basics</span>
+        Getting Started — alert, Input, Output Targets
+      </summary>
+      <div class="example-content">
+        <p>A progression of simple examples showing the fundamentals: triggering a function, reading input, and writing output to different HTML elements.</p>
+        <h4>Step 1: Hello World with alert()</h4>
+<pre><code>&lt;script&gt;
+    function helloWorld() {
+        window.alert("Hello World");
+    }
+&lt;/script&gt;
+
+&lt;button type="button" onclick="helloWorld()"&gt;Hello World&lt;/button&gt;</code></pre>
+
+        <h4>Step 2: Reading a TextBox + alert()</h4>
+<pre><code>&lt;script&gt;
+    function helloWorld() {
+        var txtName = document.getElementById("name");
+        var name = txtName.value;
+        alert("Hello World, " + name);
+    }
+&lt;/script&gt;
+
+&lt;p&gt;What is your name?
+    &lt;input id="name" type="text" /&gt;
+&lt;/p&gt;
+&lt;button type="button" onclick="helloWorld()"&gt;Hello World&lt;/button&gt;</code></pre>
+
+        <h4>Step 3: Output to a Textarea</h4>
+<pre><code>function helloWorld() {
+    var name = document.getElementById("name").value;
+    var message = name + ":" + "\n" + "Hello World";
+    var txaResult = document.getElementById("message");
+    txaResult.value = message;  // Use .value for textarea
+}</code></pre>
+
+        <h4>Step 4: Output to paragraph, div, and table — innerHTML vs innerText</h4>
+<pre><code>function helloWorld() {
+    var name = document.getElementById("name").value;
+    var message = name + ", Hello World";
+
+    // .innerText — displays raw text (HTML tags shown as text)
+    document.getElementById("pMessage").innerText = message;
+    document.getElementById("divMessage").innerText = "&lt;b&gt;" + message + "&lt;/b&gt;";
+
+    // .innerHTML — renders HTML tags
+    document.getElementById("tdMessage").innerHTML = message;
+
+    console.log("hi there");  // Output to browser console (F12)
+}</code></pre>
+
+        <h4>Step 5: Show/Hide a div with style.display</h4>
+<pre><code>function helloWorld() {
+    var name = document.getElementById("name").value;
+    var message = name + ", Hello World";
+    var myDiv = document.getElementById("divMessage");
+    myDiv.innerHTML = message;
+    myDiv.style.display = "inline-block";  // Show the hidden div
+}
+
+&lt;!-- Initially hidden with display:none --&gt;
+&lt;div id="divMessage" style="border:2px solid #0066FF;
+     display:none; margin-bottom:10px"&gt;&lt;/div&gt;</code></pre>
+
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>document.getElementById("id")</code> — get any element by its id
+          <br>• <code>.value</code> — read/write form controls (input, textarea)
+          <br>• <code>.innerHTML</code> — set content with HTML rendering
+          <br>• <code>.innerText</code> — set content as plain text (no HTML rendering)
+          <br>• <code>.style.display</code> — control visibility ("none" hides, "inline-block" shows)
+          <br>• <code>console.log()</code> — output to browser dev tools console (F12)
+          <br>• <code>onclick="functionName()"</code> — bind a button click to a function
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Template Literals (Modern Syntax) -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Modern</span>
+        Template Literals &amp; let/const
+      </summary>
+      <div class="example-content">
+        <p>Modern JavaScript syntax using <code>let</code>/<code>const</code> instead of <code>var</code>, and template literals (backticks) instead of string concatenation.</p>
+        <div class="code-split">
+          <div>
+            <span class="code-label">Old Syntax (var + concatenation)</span>
+<pre><code>var curNum = parseFloat(
+    document.getElementById("txtNum").value
+);
+var numSqd = Math.pow(curNum, 2);
+var msg = curNum + "^2=" + numSqd.toFixed(2);
+console.log("msg=" + msg);</code></pre>
+          </div>
+          <div>
+            <span class="code-label">Modern Syntax (const + template literals)</span>
+<pre><code>const curNum = parseFloat(
+    document.getElementById("txtNum").value
+);
+const numSqd = Math.pow(curNum, 2);
+const msg = `${curNum}^2=${numSqd.toFixed(2)}`;
+console.log(`msg=${msg}`);</code></pre>
+          </div>
+        </div>
+        <h4>More Examples</h4>
+<pre><code>// Old: string concatenation
+document.getElementById("tdResult1").innerHTML = "&lt;b&gt;" + curNum.toFixed(2) + "&lt;/b&gt;";
+
+// Modern: template literal (backticks)
+document.getElementById("tdResult1").innerHTML = `&lt;b&gt;${curNum.toFixed(2)}&lt;/b&gt;`;
+
+// Old loop
+for (var i = 0; i &lt; nums.length; i++) {
+    msg += (i + 1) + ". " + nums[i] + "\n";
+}
+
+// Modern loop with let (block-scoped)
+for (let i = 0; i &lt; nums.length; i++) {
+    msg += `${i + 1}. ${nums[i]}\n`;
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>const</code> — value cannot be reassigned (use by default)
+          <br>• <code>let</code> — value can be reassigned (use for counters, accumulators)
+          <br>• <code>var</code> — older style, function-scoped (avoid in new code)
+          <br>• Template literals use backticks: <code>`Hello ${name}`</code> instead of <code>"Hello " + name</code>
+          <br>• <code>${expression}</code> inside backticks embeds any JavaScript expression
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Form Fields Overview -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Overview</span>
+        Form Fields — All Controls in One Page
+      </summary>
+      <div class="example-content">
+        <p>A complete form demonstrating all the major HTML form controls: text box, dropdown, multi-select dropdown, radio buttons, checkboxes, button, and textarea.</p>
+        <h4>Code</h4>
+<pre><code>&lt;form id="studentForm"&gt;
+  &lt;h2&gt;Student Data&lt;/h2&gt;
+
+  &lt;!-- TextBox --&gt;
+  &lt;p&gt;
+    &lt;label for="username"&gt;TextBox:&lt;/label&gt;
+    &lt;input id="username" class="username" type="text" /&gt;
+  &lt;/p&gt;
+
+  &lt;!-- DropDown (single select) --&gt;
+  &lt;p&gt;
+    &lt;label for="classification"&gt;DropDown:&lt;/label&gt;
+    &lt;select id="classification" class="inVals"&gt;
+      &lt;option value="1"&gt;Freshman&lt;/option&gt;
+      &lt;option value="2"&gt;Sophomore&lt;/option&gt;
+      &lt;option value="3"&gt;Junior&lt;/option&gt;
+      &lt;option value="4"&gt;Senior&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+
+  &lt;!-- CheckBoxes --&gt;
+  &lt;p&gt;
+    &lt;label&gt;CheckBoxes:&lt;/label&gt;
+    &lt;input name="activities" type="checkbox" id="c1" value="Soccer" /&gt;
+    &lt;label for="c1"&gt;Soccer&lt;/label&gt;
+    &lt;input name="activities" type="checkbox" id="c2" value="Chess" /&gt;
+    &lt;label for="c2"&gt;Disc Golf&lt;/label&gt;
+    &lt;input name="activities" type="checkbox" id="c3" value="ACM" /&gt;
+    &lt;label for="c3"&gt;Running&lt;/label&gt;
+  &lt;/p&gt;
+
+  &lt;!-- RadioButtons --&gt;
+  &lt;p&gt;
+    &lt;label&gt;RadioButtons:&lt;/label&gt;
+    &lt;input name="mood" type="radio" id="r1" value="Happy" /&gt;
+    &lt;label for="r1"&gt;Happy&lt;/label&gt;
+    &lt;input name="mood" type="radio" id="r2" value="Copacetic" /&gt;
+    &lt;label for="r2"&gt;Copacetic&lt;/label&gt;
+    &lt;input name="mood" type="radio" id="r3" value="Sad" /&gt;
+    &lt;label for="r3"&gt;Sad&lt;/label&gt;
+  &lt;/p&gt;
+
+  &lt;!-- DropDown Multiple --&gt;
+  &lt;p&gt;&lt;label for="classes"&gt;DropDownMultiple:&lt;/label&gt;&lt;/p&gt;
+  &lt;select size="5" id="classes" multiple&gt;
+    &lt;option value="3"&gt;CS 3300&lt;/option&gt;
+    &lt;option value="2"&gt;CS 3340&lt;/option&gt;
+    &lt;option value="4"&gt;CS 3410&lt;/option&gt;
+    &lt;option value="4"&gt;CS 3520&lt;/option&gt;
+    &lt;option value="3"&gt;CS 4721&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;!-- Button --&gt;
+  &lt;p&gt;
+    &lt;label for="process"&gt;Button:&lt;/label&gt;
+    &lt;button type="button" id="process" onclick="processInput()"&gt;Process&lt;/button&gt;
+  &lt;/p&gt;
+
+  &lt;!-- TextArea --&gt;
+  &lt;p&gt;&lt;label for="message"&gt;TextArea:&lt;/label&gt;&lt;/p&gt;
+  &lt;textarea id="message" rows="10" cols="50"&gt;&lt;/textarea&gt;
+&lt;/form&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concept:</strong> Use <code>id</code> for unique elements, <code>name</code> for grouped controls (radios, checkboxes), and <code>value</code> to store data.
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: TextBox -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        TextBox — Reading Input &amp; Displaying Output
+      </summary>
+      <div class="example-content">
+        <p>Shows how to read a value from a text box, calculate results, and display output in different elements (textarea, paragraph, div, table).</p>
+        <h4>JavaScript</h4>
+<pre><code>// Global variable to store all the nums that have been entered.
+var nums = [];
+
+// Calculates square of num entered.
+function calcSquare() {
+    // Get value typed in by user
+    var curNum = parseFloat(document.getElementById("txtNum").value);
+    var numSqd = Math.pow(curNum, 2);
+    var msg = curNum + "^2=" + numSqd.toFixed(2);
+
+    console.log("msg=" + msg);
+    nums.push(msg); // Save num and square.
+
+    // Display in textarea (can use value or innerHTML)
+    document.getElementById("txaResult").value = msg;
+    document.getElementById("txaResult").innerHTML = msg;
+
+    // Display in paragraph
+    document.getElementById("pResult").innerHTML = msg;
+
+    // Display in div
+    document.getElementById("divResult").innerHTML = msg;
+
+    // Display in table cells
+    document.getElementById("tdResult1").innerHTML =
+        "&lt;b&gt;" + curNum.toFixed(2) + "&lt;/b&gt;";
+    document.getElementById("tdResult2").innerHTML =
+        numSqd.toFixed(2);
+
+    // Set focus back to textbox
+    var txtNum = document.getElementById("txtNum");
+    setFocus(txtNum);
+}
+
+// Shows all the nums that have been entered.
+function showAllNums() {
+    var msg = "";
+    for (i = 0; i &lt; nums.length; i++) {
+        msg += (i + 1) + ". " + nums[i] + "\n";
+    }
+    document.getElementById("txaResult").value = msg;
+}
+
+// Sets focus and selects text in a control
+function setFocus(control) {
+    control.focus();
+    control.select();
+}</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;body onload="setFocus(txtNum)"&gt;
+  &lt;form id="entryForm"&gt;
+    &lt;p&gt;Type in a number:
+      &lt;input type="text" id="txtNum" size="7" value="0"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;input type="button" value="Calculate Square" onclick="calcSquare()"/&gt;
+      &lt;input type="button" value="Show All" onclick="showAllNums()" /&gt;
+      &lt;input type="button" value="Reset" onclick="reset()" /&gt;
+    &lt;/p&gt;
+    &lt;p&gt;&lt;textarea rows="4" id="txaResult" cols="60"&gt;&lt;/textarea&gt;&lt;/p&gt;
+    &lt;p id="pResult"&gt;&lt;/p&gt;
+    &lt;div id="divResult"&gt;&lt;/div&gt;
+  &lt;/form&gt;
+&lt;/body&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>document.getElementById()</code> to get elements. Use <code>.value</code> for form controls (input, textarea) and <code>.innerHTML</code> for display elements (p, div, td). <code>parseFloat()</code> converts strings to numbers. <code>.toFixed(2)</code> formats to 2 decimal places.
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Dropdown -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Dropdown — Single Selection
+      </summary>
+      <div class="example-content">
+        <p>Shows how to access a single-selection dropdown, read its properties, loop through options, and use the selected value in a calculation.</p>
+        <h4>JavaScript</h4>
+<pre><code>// Shows the properties of a dropdown list (select element)
+function demoDropdown() {
+    var dd = document.getElementById("ddIntRate");
+
+    // dd.length is shortcut for dd.options.length
+    var msg = "Num items in dropdown: " + dd.length + "\n";
+    msg += "Selected index: " + dd.selectedIndex + "\n";
+
+    if (dd.selectedIndex &gt; -1) {
+        msg += "Selected text: " + dd.options[dd.selectedIndex].text + "\n";
+        msg += "Selected value: " + dd.value + "\n\n";
+    } else {
+        msg += "Nothing selected\n\n";
+    }
+
+    // Loop over all options in the dropdown
+    msg += "Contents of dropdown's options array:\n";
+    for (i = 0; i &lt; dd.length; i++) {
+        var opt = dd.options[i];
+        msg += "  index: " + i;
+        msg += ", text: " + opt.text;
+        msg += ", innerHTML: " + opt.innerHTML;
+        msg += ", value: " + opt.value;
+        msg += ", selected: " + opt.selected + "\n";
+    }
+    document.getElementById("txaNewBal").innerHTML = msg;
+}
+
+// Calculates new balance based on input and interest rate
+function calcNewBalance() {
+    var dd = document.getElementById("ddIntRate");
+    if (dd.selectedIndex == -1) {
+        alert("You must select an interest rate");
+        return;
+    }
+    var curBal = parseFloat(document.getElementById("txtCurBal").value);
+    var intRate = parseFloat(dd.value);
+    var newBal = (1 + intRate) * curBal;
+
+    var strMsg = "Current Balance: $" + curBal.toFixed(2);
+    strMsg += ", Balance after 1yr at " + (intRate * 100).toFixed(2)
+           + "% interest: $" + newBal.toFixed(2);
+    document.getElementById("txaNewBal").innerHTML = strMsg;
+}</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;p&gt;Select an interest rate.
+  &lt;select size="5" id="ddIntRate"&gt;
+    &lt;option value="0.04"&gt;4.00%&lt;/option&gt;
+    &lt;option value="0.0425"&gt;4.25%&lt;/option&gt;
+    &lt;option value="0.045"&gt;4.50%&lt;/option&gt;
+    &lt;option value="0.0475"&gt;4.75%&lt;/option&gt;
+    &lt;option value="0.05"&gt;5.00%&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/p&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>dd.selectedIndex</code> returns -1 if nothing selected. Access selected text via <code>dd.options[dd.selectedIndex].text</code>. The <code>.value</code> attribute on <code>&lt;option&gt;</code> stores the actual data (not what's displayed).
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Dropdown Multiple -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Dropdown — Multiple Selection
+      </summary>
+      <div class="example-content">
+        <p>Shows how to use a multi-select dropdown and retrieve all selected items using <code>selectedOptions</code>.</p>
+        <h4>JavaScript</h4>
+<pre><code>function displaySelected() {
+    var dd = document.getElementById("ddFruits");
+    // Get the selected items as a collection
+    var selOptions = dd.selectedOptions;
+    var msg = "";
+
+    for (i = 0; i &lt; selOptions.length; i++) {
+        var selOption = selOptions[i];
+        msg += "text=" + selOption.text;
+        msg += ", value=" + selOption.value;
+        msg += ", selected=" + selOption.selected;
+        msg += "\n";
+    }
+    document.getElementById("txaResult").innerHTML = msg;
+}</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;!-- Use 'multiple' attribute and size to allow multi-select --&gt;
+&lt;select size="3" id="ddFruits" multiple&gt;
+  &lt;option value="1.00"&gt;Apple&lt;/option&gt;
+  &lt;option value="0.75"&gt;Orange&lt;/option&gt;
+  &lt;option value="1.25"&gt;Mango&lt;/option&gt;
+  &lt;option value="0.5"&gt;Kiwi&lt;/option&gt;
+  &lt;option value="3.25"&gt;Papaya&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concept:</strong> Use <code>dd.selectedOptions</code> to get a collection of all selected <code>&lt;option&gt;</code> elements. The <code>multiple</code> attribute on <code>&lt;select&gt;</code> enables multi-select. Users hold Ctrl/Cmd to select multiple items.
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Radio Buttons -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Radio Buttons — Processing Grouped Controls
+      </summary>
+      <div class="example-content">
+        <p>Shows how to process radio buttons. Radio buttons share the same <code>name</code> attribute and are accessed using <code>getElementsByName()</code>.</p>
+        <h4>JavaScript</h4>
+<pre><code>// Shows the properties of a radio button list
+function demoRadList() {
+    // Must use getElementsByName because radio buttons share the same name
+    var rbl = document.getElementsByName("radEntree");
+
+    var msg = "Num radio buttons: " + rbl.length + "\n\n";
+    msg += "Contents of radio button list array:\n";
+
+    for (i = 0; i &lt; rbl.length; i++) {
+        msg += "  index: " + i
+            + ", display data: " + rbl[i].nextSibling.data
+            + ", value: " + rbl[i].value
+            + ", selected: " + rbl[i].checked + "\n";
+    }
+    document.getElementById("txaOrderSummary").value = msg;
+}
+
+function displayOrder() {
+    var radE = document.getElementsByName("radEntree");
+    var msg = "Entree: ";
+
+    // Loop through radio buttons — find the checked one
+    for (i = 0; i &lt; radE.length; i++) {
+        if (radE[i].checked) {
+            totPrice = parseFloat(radE[i].value);
+            msg += radE[i].nextSibling.data;
+            break;  // Only one can be checked, so stop
+        }
+    }
+    msg += "\n\nTotal Price $" + totPrice.toFixed(2);
+    document.getElementById("txaOrderSummary").value = msg;
+}</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;p&gt;Select an entree:&lt;/p&gt;
+&lt;p&gt;
+  &lt;input type="radio" name="radEntree" value="7.50" id="e1"&gt;Pad Thai ($7.50)&lt;br&gt;
+  &lt;input type="radio" name="radEntree" value="8.50" id="e2"&gt;Red Curry ($8.50)&lt;br&gt;
+  &lt;input type="radio" name="radEntree" value="9.00" id="e3"&gt;Beef and Basil ($9.00)&lt;br&gt;
+&lt;/p&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>getElementsByName("name")</code> returns an array of all elements with that name. <code>.checked</code> tells you if a radio button is selected. <code>.nextSibling.data</code> gets the text node right after the input. Only one radio in a group can be selected — use <code>break</code> once found.
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Checkboxes -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Checkboxes — Processing Multiple Selections
+      </summary>
+      <div class="example-content">
+        <p>Shows how to process checkboxes. Unlike radio buttons, multiple checkboxes can be checked simultaneously.</p>
+        <h4>JavaScript</h4>
+<pre><code>// Shows the properties of a checkbox list
+function demoCheckList() {
+    var cbl = document.getElementsByName("chkOtherItems");
+    var msg = "Num check boxes: " + cbl.length + "\n\n";
+    var checkedAry = [];  // Store checked items
+
+    msg += "Contents of checkbox list array:\n";
+
+    for (i = 0; i &lt; cbl.length; i++) {
+        msg += "  index: " + i
+            + ", display data: " + cbl[i].nextSibling.data
+            + ", value: " + cbl[i].value
+            + ", selected: " + cbl[i].checked + "\n";
+
+        if (cbl[i].checked) {
+            checkedAry.push(cbl[i]);
+        }
+    }
+
+    msg += "\nChecked items:\n";
+    for (i = 0; i &lt; checkedAry.length; i++) {
+        msg += "  value: " + checkedAry[i].value
+            + ", selected: " + checkedAry[i].checked + "\n";
+    }
+    document.getElementById("txaOrderSummary").value = msg;
+}
+
+function displayOrder() {
+    var chkO = document.getElementsByName("chkOtherItems");
+    var totPrice = 0.0;
+    var msg = "Additional items: ";
+
+    for (i = 0; i &lt; chkO.length; i++) {
+        if (chkO[i].checked) {
+            totPrice += parseFloat(chkO[i].value);
+            msg += chkO[i].nextSibling.data + ", ";
+        }
+    }
+    msg += "\n\nTotal Price $" + totPrice.toFixed(2);
+    document.getElementById("txaOrderSummary").value = msg;
+}</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;p&gt;Select any additional items:&lt;/p&gt;
+&lt;p&gt;
+  &lt;input type="checkbox" name="chkOtherItems" value="1.25"/&gt;Ice Cream ($1.25)&lt;br&gt;
+  &lt;input type="checkbox" name="chkOtherItems" value="2.50"/&gt;Apple Pie ($2.50)&lt;br&gt;
+  &lt;input type="checkbox" name="chkOtherItems" value="0.75"/&gt;Cookies ($0.75)&lt;br&gt;
+  &lt;input type="checkbox" name="chkOtherItems" value="1.75"/&gt;Muffin ($1.75)&lt;br&gt;
+  &lt;input type="checkbox" name="chkOtherItems" value="10.00"/&gt;Gift Certificate ($10.00)&lt;br&gt;
+&lt;/p&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> Checkboxes also use <code>getElementsByName()</code>. Unlike radios, <strong>multiple can be checked</strong> — so loop through all and use <code>+= parseFloat()</code> to accumulate totals. Push checked items to an array for later processing.
+        </div>
+      </div>
+    </details>
+
+    <!-- JS: Data Validation -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Data Validation — isEmpty &amp; isANumber
+      </summary>
+      <div class="example-content">
+        <p>Shows how to validate user input before processing — checking for empty values and numeric input.</p>
+        <h4>JavaScript</h4>
+<pre><code>// Determines if a value is empty
+function isEmpty(val) {
+    if ((val == null) || (val == "")) {
+        return true;
+    }
+    return false;
+}
+
+// Determines if a value entered is numeric
+function isANumber(val) {
+    var digits = "0123456789.";
+    var numDecimals = 0;
+
+    for (i = 0; i &lt; val.length; i++) {
+        var c = val.charAt(i);
+        if (digits.indexOf(c) == -1) {
+            return false;
+        }
+        if (c == '.') {
+            numDecimals++;
+            if (numDecimals &gt; 1) {
+                return false;  // More than one decimal point
+            }
+        }
+    }
+    var parsedVal = parseFloat(val);
+    if (isNaN(parsedVal)) {
+        return false;
+    }
+    return true;
+}
+
+// Display error and set focus back to the control
+function displayErrorMsg(msg, control) {
+    alert(msg);
+    control.focus();
+    control.select();
+}
+
+// Validates input, then displays results
+function displayResults() {
+    var txtNum = document.getElementById("txtNum");
+    var val = txtNum.value;
+
+    if (isEmpty(val)) {
+        displayErrorMsg("Must supply a value", txtNum);
+        return;
+    }
+    if (!isANumber(val)) {
+        displayErrorMsg("Must be a number", txtNum);
+        return;
+    }
+
+    var num = parseFloat(val);
+    var numSqd = Math.pow(num, 2);
+    var msg = "num=" + num.toFixed(2) + ", num^2=" + numSqd.toFixed(2);
+    document.getElementById("txaResult").value = msg;
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> Always validate input before processing. <code>charAt()</code> and <code>indexOf()</code> are used for character-by-character validation. <code>isNaN()</code> checks if a parsed value is Not-a-Number. Set focus back to the offending control after showing an error.
+        </div>
+      </div>
+    </details>
+
+
+    <!-- JS: Radio Button Text Access -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Radio Button Text — nextSibling.data vs nextSibling.innerHTML
+      </summary>
+      <div class="example-content">
+        <p>Shows two ways to get the text next to a radio button, depending on whether the text is plain or wrapped in a <code>&lt;span&gt;</code>.</p>
+        <div class="code-split">
+          <div>
+            <span class="code-label">Plain Text After Radio</span>
+<pre><code>&lt;!-- HTML --&gt;
+&lt;input type="radio" name="rad1" value="7.50"&gt;
+Pad Thai ($7.50)
+
+&lt;!-- JavaScript --&gt;
+// nextSibling is a text node
+radE[i].nextSibling.data
+// Returns: "Pad Thai ($7.50)"</code></pre>
+          </div>
+          <div>
+            <span class="code-label">Text in a &lt;span&gt;</span>
+<pre><code>&lt;!-- HTML --&gt;
+&lt;input type="radio" name="rad2" value="7.50"&gt;
+&lt;span&gt;Pad Thai ($7.50)&lt;/span&gt;
+
+&lt;!-- JavaScript --&gt;
+// nextSibling is a span element
+radE[i].nextSibling.innerHTML
+// Returns: "Pad Thai ($7.50)"</code></pre>
+          </div>
+        </div>
+        <div class="key-concept">
+          <strong>Key Concept:</strong> When the text after an input is plain text, <code>.nextSibling</code> is a text node — use <code>.data</code> to read it. When the text is wrapped in a <code>&lt;span&gt;</code>, <code>.nextSibling</code> is an element — use <code>.innerHTML</code> instead.
+        </div>
+      </div>
+    </details>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  JQUERY                                         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2 class="topic-heading" id="jquery">jQuery</h2>
+    <p class="topic-desc">jQuery selectors, DOM manipulation, event handling, chaining, animations, CSS toggling, and form processing.</p>
+
+    <!-- JQ: Getting Started -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Basics</span>
+        Getting Started with jQuery — Setup &amp; Basic Pattern
+      </summary>
+      <div class="example-content">
+        <p>The fundamental jQuery pattern: include the library, wait for the DOM, select elements, and attach event handlers.</p>
+        <h4>Including jQuery</h4>
+<pre><code>&lt;!-- Add this in your &lt;head&gt; to load jQuery from Google CDN --&gt;
+&lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"&gt;&lt;/script&gt;</code></pre>
+        <h4>Hello World Example</h4>
+<pre><code>$(document).ready(function () {
+    // Wait for DOM to fully load, then bind events
+
+    $("#process").click(function () {
+        // Read from a text box
+        var name = $("#name").val();
+
+        // Build a message
+        var msg = "Hello " + name;
+
+        // Write to a textarea
+        $("#message").val(msg);
+    });
+});</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;form id="hello"&gt;
+  &lt;p&gt;
+    &lt;button type="button" id="process"&gt;Process&lt;/button&gt;
+    &lt;input id="name" type="text" /&gt;
+  &lt;/p&gt;
+  &lt;p&gt;&lt;textarea id="message"&gt;&lt;/textarea&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>$(document).ready(function() { ... })</code> — runs code after DOM is loaded
+          <br>• <code>$(selector)</code> — the jQuery function; selects elements (like CSS selectors)
+          <br>• <code>$("#id")</code> — select by id, <code>$(".class")</code> — select by class, <code>$("tag")</code> — select by tag
+          <br>• <code>.val()</code> — get or set the value of form elements
+          <br>• <code>.click(function() { ... })</code> — attach a click event handler
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Changing Content with .html() -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Changing Content — .html() and .text()
+      </summary>
+      <div class="example-content">
+        <p>Using jQuery to change the content of elements. <code>.html()</code> renders HTML, <code>.text()</code> inserts plain text.</p>
+        <h4>JavaScript</h4>
+<pre><code>$(document).ready(function () {
+    $("#process").click(function () {
+        // Selects ALL h2 elements and changes their HTML content
+        var h2s = $("h2");
+        h2s.html("Header &lt;i&gt;is&lt;/i&gt; changed");
+    });
+});</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;h2&gt;Student Data&lt;/h2&gt;
+&lt;p&gt;Name &lt;input id="name" class="inVals" type="text" /&gt;&lt;/p&gt;
+
+&lt;h2&gt;Student Data&lt;/h2&gt;
+&lt;p&gt;Hi There&lt;/p&gt;
+
+&lt;h2&gt;Student Data&lt;/h2&gt;
+&lt;p&gt;Greetings&lt;/p&gt;
+
+&lt;p&gt;&lt;button type="button" id="process"&gt;Process&lt;/button&gt;&lt;/p&gt;
+&lt;!-- Clicking Process changes ALL three h2's at once --&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>$("h2")</code> selects <strong>all</strong> h2 elements on the page (not just one!)
+          <br>• <code>.html("content")</code> — sets inner HTML (renders tags like <code>&lt;i&gt;</code>)
+          <br>• <code>.text("content")</code> — sets plain text (escapes HTML tags)
+          <br>• <code>.val("content")</code> — sets value for form controls (input, textarea, select)
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Show/Hide -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Show/Hide Paragraphs — JS vs jQuery Comparison
+      </summary>
+      <div class="example-content">
+        <p>Compares plain JavaScript and jQuery approaches to showing/hiding elements. jQuery version is far more concise.</p>
+        <div class="code-split">
+          <div>
+            <span class="code-label">Plain JavaScript</span>
+<pre><code>function hideParagraphs() {
+    var paragraphs = document.querySelectorAll("p");
+    for (i = 0; i &lt; paragraphs.length; i++) {
+        paragraphs[i].style.display = "none";
+    }
+}
+function showParagraphs() {
+    var paragraphs = document.querySelectorAll("p");
+    for (i = 0; i &lt; paragraphs.length; i++) {
+        paragraphs[i].style.display = "block";
+    }
+}</code></pre>
+          </div>
+          <div>
+            <span class="code-label">jQuery Equivalent</span>
+<pre><code>$(document).ready(function () {
+    $("#btnJQHide").click(function () {
+        $("p").hide();
+    });
+    $("#btnJQShow").click(function () {
+        $("p").show();
+    });
+    $("#btnJQToggle").click(function () {
+        $("p").toggle();
+    });
+    // Fade out then fade in over 2 seconds each
+    $("#btnJQHideShow").click(function () {
+        $("p").fadeOut(2000).fadeIn(2000);
+    });
+});</code></pre>
+          </div>
+        </div>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>$(document).ready()</code> waits for DOM to load. <code>$("p")</code> selects all paragraphs. jQuery methods like <code>.hide()</code>, <code>.show()</code>, <code>.toggle()</code>, <code>.fadeOut()</code>, <code>.fadeIn()</code> simplify visibility control.
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Chaining -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Chaining — .find() and .end()
+      </summary>
+      <div class="example-content">
+        <p>Demonstrates jQuery method chaining with <code>.find()</code> and <code>.end()</code> to navigate and style nested elements.</p>
+        <h4>JavaScript</h4>
+<pre><code>$(document).ready(function() {
+    $("div").click(function () {
+        $(this)
+            .find('ul')                          // Selects all &lt;ul&gt; inside the div
+                .css('border', '1px solid red')  // Red border on &lt;ul&gt;s
+            .end()                               // Reverts selection back to the div
+                .css('border', '2px solid blue');// Blue border on the div
+    });
+});</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;div id="people1"&gt;
+  &lt;h2&gt;People List 1&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Alice&lt;/li&gt;
+    &lt;li&gt;Bob&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Charlie&lt;/li&gt;
+    &lt;li&gt;Diana&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>.find()</code> narrows the selection to descendants. <code>.end()</code> reverts to the previous selection. Chaining lets you apply multiple operations in one statement. <code>$(this)</code> refers to the clicked element.
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Process a Form -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Process a Form — Reading All Control Types with jQuery
+      </summary>
+      <div class="example-content">
+        <p>A complete example showing how to read text input, dropdowns, checkboxes, radio buttons, and multi-select dropdowns using jQuery selectors.</p>
+        <h4>JavaScript</h4>
+<pre><code>$(document).ready(function () {
+    $("#process").click(function () {
+        // Get name from text box
+        var name = $("#name").val();
+
+        // Get classification from dropdown
+        var classificationDesc = $("#classification option:selected").text();
+        var classificationNum  = $("#classification option:selected").val();
+
+        // Get activities from checkboxes
+        var activities = [];
+        $("input[name='activities']:checked").each(function () {
+            activities.push($(this).val());
+        });
+        // Alternative selectors:
+        // $(".acts:checked")              — class selector
+        // $("[name='activities']:checked") — attribute selector
+
+        // Get mood from radio buttons
+        var mood = $("input[name='mood']:checked").val();
+
+        // Get classes from multi-select dropdown
+        var classes = [];
+        var credits = [];
+        var totalCredits = 0;
+        $("#classes option:selected").each(function () {
+            classes.push($(this).text());
+            credits.push($(this).val());
+            totalCredits += parseInt($(this).val());
+        });
+
+        // Build display message
+        var message = "Name: " + name + "\n";
+        message += "Class: " + classificationDesc + "-" + classificationNum + "\n";
+        message += "Activities: ";
+        for (i = 0; i &lt; activities.length; i++)
+            message += activities[i] + (i &lt; activities.length - 1 ? ", " : "");
+        message += "\nMood: " + mood + "\n";
+        message += "Classes: ";
+        for (i = 0; i &lt; classes.length; i++)
+            message += classes[i] + "-" + credits[i]
+                    + (i &lt; classes.length - 1 ? ", " : "");
+        message += "\nTotal Credits: " + totalCredits;
+
+        $("#message").val(message);
+        $("#message2").text(message);
+    });
+});</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>$("#id").val()</code> — get value from text input
+          <br>• <code>$("#dd option:selected").text()</code> — get selected dropdown text
+          <br>• <code>$("input[name='x']:checked")</code> — get checked checkboxes/radios
+          <br>• <code>.each(function() { ... })</code> — iterate over jQuery collection
+          <br>• <code>$(this)</code> — current element in the loop
+          <br>• <code>.val()</code> sets textarea value, <code>.text()</code> sets element text content
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Click, Double-Click, Fade -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Monthly Payment Calculator — Click, Double-Click, Fade
+      </summary>
+      <div class="example-content">
+        <p>Illustrates click and double-click events, setting default values, CSS manipulation, and fade animations with jQuery.</p>
+        <h4>JavaScript</h4>
+<pre><code>$(document).ready(function () {
+    // Single click — toggle default values (yellow background)
+    $("#MyButton").click(function () {
+        if ($(this).text() == "Default Values") {
+            $(".inVals").css("background-color", "yellow");
+            $("#principal").val("10000.00");
+            $("#yrInterest").val("0.10");
+            $("#years").val("5");
+            $(this).text("Reset");
+        } else {
+            $(".inVals").css("background-color", "white");
+            $("#principal").val("");
+            $("#yrInterest").val("");
+            $("#years").val("");
+            $(this).text("Default Values");
+        }
+    });
+
+    // Double click — same but orange background
+    $("#MyButton").dblclick(function () {
+        if ($(this).text() == "Default Values") {
+            $(".inVals").css("background-color", "orange");
+            // ... same logic ...
+        }
+    });
+
+    // Calculate monthly payment
+    $("#payment").click(function () {
+        var p = parseFloat($("#principal").val());
+        var j = parseFloat($("#yrInterest").val()) / 12.0;
+        var n = parseInt($("#years").val()) * 12.0;
+
+        var mPay = Math.pow(1 + j, -n);
+        mPay = 1 - mPay;
+        mPay = j / mPay;
+        mPay = p * mPay;
+        mPay = mPay.toFixed(2);
+
+        // Hide, set text, then fade in
+        $("#result").hide()
+            .text("Monthly payment = $" + mPay)
+            .fadeIn("slow");
+    });
+});</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>.click()</code> and <code>.dblclick()</code> bind event handlers. <code>.css()</code> changes inline styles. <code>$(this).text()</code> reads/writes button text. Chaining <code>.hide().text().fadeIn()</code> creates smooth transitions.
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Toggle Styling -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Toggle Styling — addClass, removeClass, toggleClass
+      </summary>
+      <div class="example-content">
+        <p>Shows how to dynamically add, remove, and toggle CSS classes using jQuery.</p>
+        <h4>CSS</h4>
+<pre><code>a.test {
+    font-weight: bold;
+    font-size: x-large;
+    color: orange;
+}
+p.important {
+    font-weight: bold;
+    font-size: x-large;
+    color: red;
+}
+p.notimportant {
+    font-weight: normal;
+    font-size: initial;
+    color: green;
+}</code></pre>
+        <h4>JavaScript</h4>
+<pre><code>$(document).ready(function () {
+    // Click any link — show alert
+    $("a").click(function () {
+        alert("See you later");
+    });
+
+    // Toggle CSS class on links
+    $("#toggleCSS").click(function () {
+        if ($(this).text() === "Remove Link Styling") {
+            $("a").removeClass("test");
+            $(this).text("Apply Link Styling");
+        } else {
+            $("a").addClass("test");
+            $(this).text("Remove Link Styling");
+        }
+    });
+
+    // Toggle between two classes on paragraphs
+    $("#toggleP").click(function () {
+        $(".important, .notimportant")
+            .toggleClass("important notimportant");
+    });
+});</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>.addClass("class")</code> adds a CSS class. <code>.removeClass("class")</code> removes it. <code>.toggleClass("a b")</code> swaps between two classes. This is cleaner than manipulating inline styles directly.
+        </div>
+      </div>
+    </details>
+
+    <!-- JQ: Load -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        .load() — Loading External Content
+      </summary>
+      <div class="example-content">
+        <p>Demonstrates jQuery's <code>.load()</code> method to fetch content from external files and insert it into the page. Requires a server (won't work from filesystem).</p>
+        <h4>JavaScript</h4>
+<pre><code>$(document).ready(function () {
+    // Load entire file into a div
+    $("#ex1").click(function () {
+        $("#div1").load("jq_demo2.txt", function (response, status, xhr) {
+            if (status == "error") {
+                var msg = "Sorry but there was an error: ";
+                $("#div1").html(msg + xhr.status + " " + xhr.statusText);
+            }
+        });
+    });
+
+    // Load only the &lt;ol&gt; from a file
+    $("#ex2").click(function () {
+        $("#div2").load("jq_demo2b.txt ol");
+    });
+
+    // Load only elements with class .thardy from a file
+    $("#ex3").click(function () {
+        $("#div3").load("jq_demo2c.txt .thardy");
+    });
+});</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>.load(url)</code> fetches content and inserts it. <code>.load("file.txt ol")</code> loads only matching elements from the file. The callback receives <code>response</code>, <code>status</code>, and <code>xhr</code> for error handling. <strong>Only works on a server (localhost or live), not from the filesystem.</strong>
+        </div>
+      </div>
+    </details>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  JSON                                           -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2 class="topic-heading" id="json">JSON</h2>
+    <p class="topic-desc">JavaScript objects, JSON parsing, stringifying, accessing properties, and fetching JSON data from external sources.</p>
+
+    <!-- JSON: JS Objects -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        JavaScript Objects — Properties &amp; Access Methods
+      </summary>
+      <div class="example-content">
+        <p>Shows multiple ways to access properties of a JavaScript object.</p>
+        <h4>JavaScript</h4>
+<pre><code>function objectDemo() {
+    const person = { name: "John", age: 50, city: "New York" };
+
+    // Method 1: Dot notation — object.propName
+    person.name;    // "John"
+    person.age;     // 50
+    person.city;    // "New York"
+
+    // Method 2: Bracket notation — object["propName"]
+    person["name"]; // "John"
+    person["age"];  // 50
+
+    // Method 3: for..in loop
+    for (x in person) {
+        // x is the property name, person[x] is the value
+        console.log(x + "=" + person[x]);
+    }
+
+    // Method 4: Convert values to array
+    const myArray = Object.values(person);
+    // myArray = ["John", 50, "New York"]
+
+    // Method 5: for..of over the array
+    for (val of myArray) {
+        console.log(val);
+    }
+
+    // Method 6: Index-based access
+    for (i = 0; i &lt; myArray.length; i++) {
+        console.log(myArray[i]);
+    }
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> JS objects use key-value pairs. Access with dot notation (<code>obj.key</code>) or bracket notation (<code>obj["key"]</code>). Bracket notation is required for property names with spaces. <code>Object.values()</code> extracts values into an array. Use <code>for..in</code> for properties, <code>for..of</code> for values.
+        </div>
+      </div>
+    </details>
+
+    <!-- JSON: Quoted Property Names -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Quoted Property Names
+      </summary>
+      <div class="example-content">
+        <p>Property names with spaces or special characters must use quotes and bracket notation.</p>
+        <h4>JavaScript</h4>
+<pre><code>// Quoted property names (required for names with spaces)
+const person = { "first name": "John", "age": 31, "city": "New York" };
+
+// Must use bracket notation for names with spaces
+person["first name"];  // "John"
+person["age"];         // 31
+
+// Object.values() still works
+const myArray = Object.values(person);
+// myArray = ["John", 31, "New York"]</code></pre>
+        <div class="key-concept">
+          <strong>Key Concept:</strong> When property names contain spaces or special characters, you <strong>must</strong> use bracket notation: <code>obj["first name"]</code>. Dot notation won't work for these.
+        </div>
+      </div>
+    </details>
+
+    <!-- JSON: Parse & Stringify -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        JSON.parse() and JSON.stringify()
+      </summary>
+      <div class="example-content">
+        <p>Convert between JSON strings and JavaScript objects.</p>
+        <h4>JavaScript</h4>
+<pre><code>// ── JSON.parse(): JSON string → JS object ──
+let jSONString = '{ "name": "John", "age": 31, "city": "New York" }';
+let jsObject = JSON.parse(jSONString);
+
+jsObject["name"];  // "John"
+jsObject.age;      // 31
+
+// Compound (multi-word) property names
+let str2 = '{ "first name": "John", "age": 31, "city": "New York" }';
+let obj2 = JSON.parse(str2);
+obj2["first name"];  // "John"
+
+// Nested objects
+let empString = '{"employee": {"name": "Lorenzo", "salary": 76000, "married": true}}';
+let empObj = JSON.parse(empString);
+empObj.employee.name;     // "Lorenzo"
+empObj.employee.salary;   // 76000
+empObj.employee.married;  // true
+
+// ── JSON.stringify(): JS object → JSON string ──
+const person = { name: "John", age: 50, city: "New York" };
+const jSONPerson = JSON.stringify(person);
+// jSONPerson = '{"name":"John","age":50,"city":"New York"}'</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>JSON.parse(string)</code> converts a JSON string into a JS object
+          <br>• <code>JSON.stringify(object)</code> converts a JS object into a JSON string
+          <br>• JSON requires double quotes around property names and string values
+          <br>• Nested objects are accessed with chained dot notation: <code>obj.employee.name</code>
+        </div>
+      </div>
+    </details>
+
+    <!-- JSON: Fetching with jQuery -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Fetching JSON Data — $.getJSON()
+      </summary>
+      <div class="example-content">
+        <p>Shows how to load JSON data from a remote URL using jQuery's <code>$.getJSON()</code> and traverse the result.</p>
+        <h4>JavaScript</h4>
+<pre><code>function loadJSON(file) {
+    var url = 'https://raw.githubusercontent.com/drgap/json_example/refs/heads/main/' + file;
+    $('#error').text('');
+    $('#output').text('');
+
+    $.getJSON(url, function(data) {
+        try {
+            // data is an array of objects
+            const person = data[0];        // First element
+            const name   = person.name;    // Access property
+            const name2  = data[0].name;   // Direct access
+
+            const persons = data;
+            var msg = name + ", " + name2 + "&lt;br&gt;&lt;br&gt;";
+
+            // Using for..of
+            msg += "Using for..of:&lt;br&gt;";
+            for (person2 of persons) {
+                msg += person2.email + ", ";
+            }
+
+            // Using index
+            msg += "&lt;br&gt;&lt;br&gt;Using index:&lt;br&gt;";
+            for (i = 0; i &lt; persons.length; i++) {
+                var p = persons[i];
+                msg += p.email + ", ";
+            }
+
+            $('#output').html(msg);
+        } catch (e) {
+            $('#error').text('Failed to process JSON: ' + e.message);
+        }
+    }).fail(function(jqxhr, textStatus, error) {
+        var msg = 'Request failed: ' + (error || textStatus);
+        $('#error').text(msg);
+    });
+}
+
+$(document).ready(function() {
+    $('#loadEx5').on('click', function() { loadJSON('test3.json'); });
+});</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>$.getJSON(url, callback)</code> fetches and parses JSON. The callback receives the parsed data directly (no need for <code>JSON.parse()</code>). Use <code>.fail()</code> to handle errors. Traverse arrays with <code>for..of</code> or indexed loops.
+        </div>
+      </div>
+    </details>
+
+
+    <!-- JSON: Nested Objects (test6) -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Nested JSON Objects — Objects Inside Objects
+      </summary>
+      <div class="example-content">
+        <p>Traversing an array of objects where properties are themselves objects (e.g. each item has an <code>employee</code> object and a <code>job</code> object).</p>
+        <h4>JavaScript</h4>
+<pre><code>// JSON structure: array of objects, each with nested objects
+// [{ "employee": { "name": "...", "salary": ... }, "job": { "title": "..." } }, ...]
+
+$.getJSON(url, function(data) {
+    const employees = data;
+
+    // Direct property access into nested objects
+    const firstSal = data[0].employee.salary;
+
+    var msg = "";
+
+    // Using for..of
+    for (obj of employees) {
+        msg += "Name: " + obj.employee.name + ", ";
+        msg += "Title: " + obj.job.title + "&lt;br&gt;";
+    }
+
+    // Using indexed for loop
+    for (i = 0; i &lt; employees.length; i++) {
+        var obj = employees[i];
+        msg += "Name: " + obj.employee.name + ", ";
+        msg += "Title: " + obj.job.title + "&lt;br&gt;";
+    }
+
+    $('#output').html(msg);
+});</code></pre>
+        <div class="key-concept">
+          <strong>Key Concept:</strong> Access nested objects by chaining dot notation: <code>data[0].employee.salary</code>. Each level of nesting adds another dot. Use <code>for..of</code> or indexed loops to iterate through arrays of nested objects.
+        </div>
+      </div>
+    </details>
+
+    <!-- JSON: Three Ways to Fetch -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Reference</span>
+        Three Ways to Fetch JSON — jQuery, Fetch API, XMLHttpRequest
+      </summary>
+      <div class="example-content">
+        <p>Three different approaches to loading JSON data from a remote URL. All produce the same result.</p>
+        <h4>Method 1: jQuery $.getJSON()</h4>
+<pre><code>$.getJSON(url, function(data) {
+    // data is already parsed — ready to use
+    $('#output').text(JSON.stringify(data, null, 2));
+}).fail(function(jqxhr, textStatus, error) {
+    $('#error').text('Request failed: ' + (error || textStatus));
+});</code></pre>
+
+        <h4>Method 2: JavaScript fetch() API</h4>
+<pre><code>fetch(url)
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error('Request failed: ' + response.status);
+        }
+        return response.json();  // Parse JSON from response
+    })
+    .then(function(data) {
+        // data is parsed — ready to use
+        document.getElementById('output').textContent =
+            JSON.stringify(data, null, 2);
+    })
+    .catch(function(error) {
+        document.getElementById('error').textContent =
+            'Request failed: ' + error.message;
+    });</code></pre>
+
+        <h4>Method 3: XMLHttpRequest (oldest approach)</h4>
+<pre><code>var xhr = new XMLHttpRequest();
+xhr.open('GET', url, true);       // true = asynchronous
+xhr.responseType = 'json';         // Auto-parse as JSON
+
+xhr.onload = function() {
+    if (xhr.status === 200) {
+        // xhr.response is already parsed
+        document.getElementById('output').textContent =
+            JSON.stringify(xhr.response, null, 2);
+    } else {
+        document.getElementById('error').textContent =
+            'Request failed: ' + xhr.status;
+    }
+};
+
+xhr.onerror = function() {
+    document.getElementById('error').textContent =
+        'Network error while fetching JSON.';
+};
+
+xhr.send();  // Actually send the request</code></pre>
+
+        <div class="key-concept">
+          <strong>Comparison:</strong>
+          <br>• <code>$.getJSON()</code> — simplest, requires jQuery, auto-parses JSON
+          <br>• <code>fetch()</code> — modern vanilla JS, uses Promises (.then/.catch), call <code>.json()</code> to parse
+          <br>• <code>XMLHttpRequest</code> — oldest approach, more verbose, uses callbacks
+          <br>• All three are <strong>asynchronous</strong> — code after the request runs before the response arrives
+          <br>• <code>JSON.stringify(data, null, 2)</code> — pretty-prints JSON with 2-space indentation
+        </div>
+      </div>
+    </details>
+
+    <!-- JSON: Structure Types -->
+    <details class="example-detail" open>
+      <summary>
+        <span class="example-badge">Reference</span>
+        JSON Structure Types — Common Patterns
+      </summary>
+      <div class="example-content">
+        <p>Reference of the common JSON structure patterns and how to access them.</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem;">
+          <thead>
+            <tr>
+              <th style="border: 1px solid var(--border); padding: 0.6rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Pattern</th>
+              <th style="border: 1px solid var(--border); padding: 0.6rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Example</th>
+              <th style="border: 1px solid var(--border); padding: 0.6rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Object with properties</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>{"name":"John", "age":31}</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>data.name</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Simple array</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>["a", "b", "c"]</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>data[0]</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Array of objects</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>[{"name":"A"}, {"name":"B"}]</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>data[0].name</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Object with array property</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>{"items":["a","b","c"]}</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>data.items[0]</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Nested objects</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>{"employee":{"name":"Jo"}}</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>data.employee.name</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Array of nested objects</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>[{"emp":{"name":"A"}}, ...]</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>data[0].emp.name</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="key-concept">
+          <strong>JSON Rules:</strong>
+          <br>• Property names <strong>must</strong> use double quotes: <code>"name"</code> not <code>name</code>
+          <br>• Strings use double quotes: <code>"hello"</code> not <code>'hello'</code>
+          <br>• No trailing commas allowed
+          <br>• No comments allowed in JSON
+          <br>• Valid types: string, number, boolean, null, object, array
+        </div>
+      </div>
+    </details>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  GRID & FLEXBOX                                 -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2 class="topic-heading" id="grid-flex">Grid &amp; Flexbox</h2>
+    <p class="topic-desc">CSS Grid and Flexbox layout techniques for responsive design.</p>
+
+    <!-- Grid: Basic -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        CSS Grid — Basic Layout
+      </summary>
+      <div class="example-content">
+        <p>A Grid Layout where the parent container has <code>display: grid</code>. Columns are defined with <code>grid-template-columns</code>.</p>
+        <h4>Example 1: Equal-Width Columns (auto)</h4>
+        <div class="code-split">
+          <div>
+            <span class="code-label">CSS</span>
+<pre><code>.grid-container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    background-color: indianred;
+}
+
+.grid-item {
+    background-color: powderblue;
+    text-align: center;
+    margin: 10px;
+    padding: 20px;
+    font-size: 30px;
+}</code></pre>
+          </div>
+          <div>
+            <span class="code-label">HTML</span>
+<pre><code>&lt;div class="grid-container"&gt;
+  &lt;div class="grid-item"&gt;1&lt;/div&gt;
+  &lt;div class="grid-item"&gt;2&lt;/div&gt;
+  &lt;div class="grid-item"&gt;3&lt;/div&gt;
+  &lt;div class="grid-item"&gt;4&lt;/div&gt;
+  &lt;div class="grid-item"&gt;5&lt;/div&gt;
+  &lt;div class="grid-item"&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h4>Example 2: Sized Columns (25%, 50%, auto)</h4>
+<pre><code>.grid-container2 {
+    display: grid;
+    grid-template-columns: 25% 50% auto;
+    background-color: indianred;
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>display: grid</code> activates CSS Grid on the container. <code>grid-template-columns</code> defines column sizes — <code>auto</code> distributes space equally, or use percentages/px for explicit sizing. Items automatically flow into the grid cells.
+        </div>
+      </div>
+    </details>
+
+    <!-- Grid: Gaps -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        CSS Grid — Gaps &amp; inline-grid
+      </summary>
+      <div class="example-content">
+        <p>Use <code>column-gap</code> and <code>row-gap</code> to add spacing between grid items. Use <code>inline-grid</code> instead of <code>grid</code> to make the container only as wide as its content.</p>
+        <h4>CSS</h4>
+<pre><code>.grid-container {
+    display: inline-grid;                /* Only as wide as content */
+    grid-template-columns: auto auto auto;
+    column-gap: 50px;                    /* Space between columns */
+    row-gap: 20px;                       /* Space between rows */
+    background-color: indianred;
+    padding: 10px;
+}
+
+.grid-item {
+    background-color: powderblue;
+    text-align: center;
+    padding: 20px;
+    font-size: 30px;
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>column-gap</code> — horizontal space between columns
+          <br>• <code>row-gap</code> — vertical space between rows
+          <br>• <code>gap: 10px</code> — shorthand for both row-gap and column-gap
+          <br>• <code>display: inline-grid</code> — grid that doesn't stretch to full width (like <code>inline-block</code> vs <code>block</code>)
+        </div>
+      </div>
+    </details>
+
+    <!-- Grid: Spanning -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        CSS Grid — Spanning Rows &amp; Columns
+      </summary>
+      <div class="example-content">
+        <p>Grid items can span multiple columns and/or rows using <code>grid-column-start/end</code> and <code>grid-row-start/end</code>.</p>
+        <h4>CSS</h4>
+<pre><code>.grid-container {
+    display: inline-grid;
+    grid-template-columns: auto auto auto auto;
+    column-gap: 10px;
+    row-gap: 10px;
+    background-color: indianred;
+    padding: 10px;
+}
+
+/* Item 1 spans columns 1 through 3 (takes up 2 columns) */
+.item1 {
+    grid-column-start: 1;
+    grid-column-end: 3;      /* End at column line 3 */
+}
+
+/* Item 6 spans 2 columns AND 2 rows */
+.item6 {
+    grid-column-start: 3;
+    grid-column-end: span 2;  /* Span 2 columns from start */
+    /* grid-column-end: 5; also works (column line 5) */
+
+    grid-row-start: 2;
+    grid-row-end: span 2;     /* Span 2 rows from start */
+    /* grid-row-end: 4; also works (row line 4) */
+
+    /* Use flex to center content within the spanned cell */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}</code></pre>
+        <h4>HTML</h4>
+<pre><code>&lt;div class="grid-container"&gt;
+  &lt;div class="grid-item item1"&gt;1&lt;/div&gt;
+  &lt;div class="grid-item"&gt;2&lt;/div&gt;
+  &lt;div class="grid-item"&gt;3&lt;/div&gt;
+  &lt;div class="grid-item"&gt;4&lt;/div&gt;
+  &lt;div class="grid-item"&gt;5&lt;/div&gt;
+  &lt;div class="grid-item item6"&gt;6&lt;/div&gt;
+  &lt;div class="grid-item"&gt;7&lt;/div&gt;
+  &lt;div class="grid-item"&gt;8&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>grid-column-start</code> / <code>grid-column-end</code> — which column lines the item spans
+          <br>• <code>grid-row-start</code> / <code>grid-row-end</code> — which row lines the item spans
+          <br>• <code>span 2</code> — shorthand to span 2 tracks from the start position
+          <br>• Grid lines are numbered starting at 1 (3 columns = lines 1, 2, 3, 4)
+          <br>• Use Flexbox <em>inside</em> a grid item to center its content
+        </div>
+      </div>
+    </details>
+
+    <!-- Flexbox: Basic -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Flexbox — Basic Layout
+      </summary>
+      <div class="example-content">
+        <p>A Flexible Layout where the parent container has <code>display: flex</code>. Direct children automatically become flex items.</p>
+        <h4>Example 1: Row Direction (default)</h4>
+        <div class="code-split">
+          <div>
+            <span class="code-label">CSS</span>
+<pre><code>.flex-container {
+    display: flex;
+    background-color: indianred;
+}
+
+.flex-container &gt; div {
+    background-color: powderblue;
+    margin: 10px;
+    padding: 20px 100px;
+    font-size: 30px;
+}</code></pre>
+          </div>
+          <div>
+            <span class="code-label">HTML</span>
+<pre><code>&lt;div class="flex-container"&gt;
+  &lt;div&gt;1&lt;/div&gt;
+  &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h4>Example 2: Unequal Content</h4>
+        <p>Flex items adjust their size based on content. Items with more content take more space.</p>
+<pre><code>.flex-container3 {
+    display: flex;
+    background-color: indianred;
+}
+
+.flex-container3 &gt; div {
+    background-color: powderblue;
+    margin: 10px;
+    padding: 5px;
+}</code></pre>
+        <h4>Example 3: Column Direction</h4>
+<pre><code>.flex-container4 {
+    display: flex;
+    flex-direction: column;   /* Stack items vertically */
+    background-color: indianred;
+}
+
+.flex-container4 &gt; div {
+    background-color: powderblue;
+    margin: 10px;
+    padding: 20px 100px;
+    font-size: 30px;
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>display: flex</code> creates a flex container. Default direction is <code>row</code> (horizontal). <code>flex-direction: column</code> stacks items vertically. Flex items auto-size based on content. Use <code>&gt; div</code> selector to style only direct children.
+        </div>
+      </div>
+    </details>
+
+    <!-- Flexbox: flex-wrap -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Flexbox — flex-wrap (Responsive Wrapping)
+      </summary>
+      <div class="example-content">
+        <p>By default, flex items stay on one line and shrink. Adding <code>flex-wrap: wrap</code> makes items wrap to the next line when there isn't enough space.</p>
+        <h4>CSS</h4>
+<pre><code>.flex-container {
+    display: flex;
+    flex-wrap: wrap;          /* Items wrap to next line */
+    background-color: indianred;
+}
+
+.flex-container &gt; div {
+    background-color: powderblue;
+    margin: 10px;
+    padding: 20px 100px;
+    font-size: 30px;
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>flex-wrap: nowrap</code> — default, all items on one line (may shrink)
+          <br>• <code>flex-wrap: wrap</code> — items wrap to the next line when needed
+          <br>• <code>flex-wrap: wrap-reverse</code> — items wrap upward
+          <br>• Resize the browser window to see items wrap — great for responsive layouts
+        </div>
+      </div>
+    </details>
+
+    <!-- Flexbox: justify-content -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Flexbox — justify-content (Alignment)
+      </summary>
+      <div class="example-content">
+        <p>Control how flex items are distributed along the main axis.</p>
+        <h4>CSS</h4>
+<pre><code>.flex-container {
+    display: flex;
+    justify-content: flex-end;    /* Push items to the right */
+    background-color: indianred;
+}
+
+.flex-container &gt; div {
+    background-color: powderblue;
+    margin: 10px;
+    padding: 20px;
+    font-size: 30px;
+}</code></pre>
+        <h4>All justify-content Values</h4>
+        <table style="width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem;">
+          <thead>
+            <tr>
+              <th style="border: 1px solid var(--border); padding: 0.5rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Value</th>
+              <th style="border: 1px solid var(--border); padding: 0.5rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="border: 1px solid var(--border); padding: 0.5rem;"><code>flex-start</code></td><td style="border: 1px solid var(--border); padding: 0.5rem;">Items packed to the start (default)</td></tr>
+            <tr><td style="border: 1px solid var(--border); padding: 0.5rem;"><code>flex-end</code></td><td style="border: 1px solid var(--border); padding: 0.5rem;">Items packed to the end</td></tr>
+            <tr><td style="border: 1px solid var(--border); padding: 0.5rem;"><code>center</code></td><td style="border: 1px solid var(--border); padding: 0.5rem;">Items centered in the container</td></tr>
+            <tr><td style="border: 1px solid var(--border); padding: 0.5rem;"><code>space-between</code></td><td style="border: 1px solid var(--border); padding: 0.5rem;">Equal space between items, none at edges</td></tr>
+            <tr><td style="border: 1px solid var(--border); padding: 0.5rem;"><code>space-around</code></td><td style="border: 1px solid var(--border); padding: 0.5rem;">Equal space around each item</td></tr>
+            <tr><td style="border: 1px solid var(--border); padding: 0.5rem;"><code>space-evenly</code></td><td style="border: 1px solid var(--border); padding: 0.5rem;">Equal space between all items and edges</td></tr>
+          </tbody>
+        </table>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong> <code>justify-content</code> distributes items along the <strong>main axis</strong> (horizontal by default). Use <code>align-items</code> for the <strong>cross axis</strong> (vertical). Common values: <code>center</code> for centering, <code>space-between</code> for navbars.
+        </div>
+      </div>
+    </details>
+
+    <!-- Box-Sizing -->
+    <details class="example-detail">
+      <summary>
+        <span class="example-badge">Example</span>
+        Box-Sizing — border-box vs content-box
+      </summary>
+      <div class="example-content">
+        <p>By default, CSS <code>width</code> only sets the content area size. Padding and borders are <strong>added on top</strong>, making elements bigger than expected. <code>box-sizing: border-box</code> fixes this.</p>
+        <h4>CSS</h4>
+<pre><code>/* Without box-sizing (default: content-box) */
+.div1 {
+    width: 450px;
+    height: 100px;
+    border: 3px solid blue;
+    /* Actual width = 450px (just content) */
+}
+
+.div2 {
+    width: 450px;
+    height: 100px;
+    padding: 50px;
+    border: 3px solid red;
+    /* Actual width = 450 + 50 + 50 + 3 + 3 = 556px! */
+}
+
+/* With box-sizing: border-box */
+.div3 {
+    width: 450px;
+    height: 100px;
+    box-sizing: border-box;
+    border: 3px solid blue;
+    /* Actual width = 450px (includes everything) */
+}
+
+.div4 {
+    width: 450px;
+    height: 100px;
+    padding: 50px;
+    box-sizing: border-box;
+    border: 3px solid red;
+    /* Actual width = 450px (padding subtracted from content) */
+}</code></pre>
+        <div class="key-concept">
+          <strong>Key Concepts:</strong>
+          <br>• <code>content-box</code> (default) — width/height = content only. Padding + border are extra.
+          <br>• <code>border-box</code> — width/height includes padding + border. Content area shrinks to fit.
+          <br>• Best practice: use <code>* { box-sizing: border-box; }</code> at the top of your CSS
+          <br>• This ensures elements stay the size you set, regardless of padding or borders
+        </div>
+      </div>
+    </details>
+
+    <!-- Grid vs Flex Summary -->
+    <details class="example-detail" open>
+      <summary>
+        <span class="example-badge">Reference</span>
+        Grid vs Flexbox — When to Use Which
+      </summary>
+      <div class="example-content">
+        <table style="width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem;">
+          <thead>
+            <tr>
+              <th style="border: 1px solid var(--border); padding: 0.6rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Feature</th>
+              <th style="border: 1px solid var(--border); padding: 0.6rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">CSS Grid</th>
+              <th style="border: 1px solid var(--border); padding: 0.6rem; background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; text-align: left;">Flexbox</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Layout</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">2D (rows <em>and</em> columns)</td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">1D (row <em>or</em> column)</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Best For</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">Page layouts, card grids</td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">Navbars, alignment, spacing</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Sizing</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">Explicit: <code>grid-template-columns</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">Content-based, adjustable with <code>flex-grow</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Container</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>display: grid</code></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>display: flex</code></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><strong>Direction</strong></td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;">Both directions simultaneously</td>
+              <td style="border: 1px solid var(--border); padding: 0.6rem;"><code>flex-direction: row | column</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="key-concept">
+          <strong>Rule of Thumb:</strong> Use <strong>Grid</strong> for overall page structure and 2D layouts. Use <strong>Flexbox</strong> for aligning items in a single row or column. They work great together — Grid for the macro layout, Flexbox for the micro layout within grid cells.
+        </div>
+      </div>
+    </details>
+
+  </main>
+</body>
+</html>
